@@ -32,7 +32,7 @@ If you work with Claude Code across many sessions, you end up writing design not
 ## Install
 
 ```
-/plugin marketplace add youngdongkim2/work-notes
+/plugin marketplace add Youngdong2/work-notes
 /plugin install work-notes@work-notes
 ```
 

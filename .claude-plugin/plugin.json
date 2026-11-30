@@ -2,9 +2,9 @@
   "name": "work-notes",
   "description": "A private, git-excluded work/ folder per repo that Claude Code actually reads: session-start context, tidy rules, and an optional Obsidian vault scaffold.",
   "author": {
-    "name": "youngdongkim2"
+    "name": "Youngdong2"
   },
-  "homepage": "https://github.com/youngdongkim2/work-notes",
+  "homepage": "https://github.com/Youngdong2/work-notes",
   "license": "MIT",
   "keywords": [
     "work-notes",
