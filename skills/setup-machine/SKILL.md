@@ -1,6 +1,7 @@
 ---
 name: setup-machine
 description: Install or update the user's global Claude Code instructions (~/.claude/CLAUDE.md) from this plugin's global/CLAUDE.md on a new or existing machine, and check that the workspace folders and vault it points to exist. Use when the user sets up Claude Code on another computer, or asks to sync or update their global instructions from work-notes.
+disable-model-invocation: true
 ---
 
 # Set up a machine

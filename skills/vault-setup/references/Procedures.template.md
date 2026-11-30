@@ -17,7 +17,7 @@ Every note opens and closes with `---`. Use only these keys; do not invent new o
 | Daily | `created` · `week: "[[YYYY-Www]]"` · `tags: [daily]` |
 | Weekly | `created` · `week: YYYY-Www` · `tags: [weekly]` |
 | Current-state page | `tags` (includes `state`) · `status` (active/paused/done) · `created` · `updated` |
-| Area note | `tags` · `created` · `updated` (when edited) |
+| Area note | `tags` · `created` · `updated` (when edited) · `source` (if any) |
 | Project | `tags: [project]` · `created` · `deadline` · `completion` · `status` |
 
 - Dates are `YYYY-MM-DD`. `created` for the day made, `updated` for the day edited. Source goes in `source`

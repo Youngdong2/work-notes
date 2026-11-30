@@ -1,13 +1,14 @@
 ---
 name: vault-setup
 description: Scaffold an Obsidian vault that Claude Code uses as the user's personal wiki across machines (Now.md entry page, vault CLAUDE.md rules, Procedures.md, Daily template), and connect it from the user's global CLAUDE.md. Use when the user asks to set up a vault or second brain for Claude, or to connect an existing Obsidian vault to Claude Code.
+disable-model-invocation: true
 ---
 
 # Vault for Claude
 
 The idea: a synced Obsidian vault is the cross-device layer. Facts about the user, current state of their work and life, and how notes are written live in the vault. Every machine reaches it through one line in the global `~/.claude/CLAUDE.md`. Machine-only things (local tools, servers) stay in that machine's Claude memory.
 
-Templates are in [references/](references/). They are starting points; adapt section names to the user's language.
+Templates are in [references/](references/) as `*.template.md` (renamed so they are never loaded as live instructions). They are starting points; adapt section names to the user's language.
 
 ## Procedure
 
