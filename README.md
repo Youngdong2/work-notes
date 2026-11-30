@@ -15,10 +15,10 @@ If you work with Claude Code across many sessions, you end up writing design not
 
 | Part | What it does |
 |---|---|
-| `SessionStart` hook | If the project has `work/README.md`, adds a short set of always-on rules plus the README to the session context, and warns when the README is older than 14 days or older than the latest commit. Silent in repos without `work/`. |
+| `SessionStart` hook | In projects set up by the `work` skill, adds a short set of always-on rules plus the notes README to the session context, and warns when the README looks stale (old, older than your recent commits, or overdue for a tidy). Silent everywhere else. |
 | `work` skill | Set up `work/` in a repo, record decisions, update state at the end of a session, tidy the folder. Full rules in [`skills/work/references/rules.md`](skills/work/references/rules.md). |
 | `vault-setup` skill | Optional. Scaffold an Obsidian vault as a cross-device "about me and my current state" layer and connect it from `~/.claude/CLAUDE.md`. |
-| `setup-machine` skill | Install or update your global `~/.claude/CLAUDE.md` from `global/CLAUDE.md` on another machine. |
+| `setup-machine` skill | Link `~/.claude/CLAUDE.md` to `global/CLAUDE.md` in a clone of your fork, so all your machines share one global file. |
 
 ### The conventions in one screen
 
@@ -36,24 +36,45 @@ If you work with Claude Code across many sessions, you end up writing design not
 /plugin install work-notes@work-notes
 ```
 
-Then, in a repo: "set up a work folder here". From then on every session in that repo starts with the README in context.
+Then, in a repo: `/work-notes:work set up work notes here` (or just ask). From then on, every session started in that repo gets the README in context.
 
-Settings (environment variables, optional): `WORKNOTES_STALE_DAYS` (default 14), `WORKNOTES_MAX_CHARS` (README characters injected, default 8000; Claude Code caps hook output at 10,000).
+Updates: third-party marketplaces do not auto-update by default. Run `claude plugin update work-notes@work-notes`, or turn on auto-update for the marketplace in `/plugin`.
+
+Optional environment variables: `WORKNOTES_STALE_DAYS` (default 14), `WORKNOTES_MAX_BYTES` (README bytes injected, default and maximum 8000), `WORKNOTES_DATA_DIR` (where raw data goes).
+
+### Skills
+
+| Skill | Invoked by |
+|---|---|
+| `/work-notes:work` | You or Claude, in projects that already have work notes (or when you ask to set them up) |
+| `/work-notes:vault-setup` | You only |
+| `/work-notes:setup-machine` | You only |
+
+### Privacy
+
+Your notes never leave your machine through this plugin: `work/` is git-excluded and its own git has no remote. But the README *is* added to every Claude Code session in that repo, so it is sent to the model like anything else in your context. Do not keep secrets in it.
+
+## Moving to another computer
+
+1. Install the plugin (above).
+2. Global instructions, if you keep them in your fork's `global/CLAUDE.md`: clone your fork, then run `/work-notes:setup-machine`. It links `~/.claude/CLAUDE.md` to the clone, so later changes arrive with `git pull`.
+3. Existing work notes: they are not in the project repo. Copy each `work/` folder *with its `.git`* from the old machine into the new clone, then ask Claude to "restore work notes" (it re-adds the local git exclude and checks nothing is tracked).
 
 ## About `global/CLAUDE.md`
 
-This is the author's own global instructions file, in Korean, kept here so the author's other machines can install it with the `setup-machine` skill. It shows one way to wire things together (reply style, the vault import, the workspace and data folders). Read it as an example and write your own; the plugin works without it.
+The author's own global instructions, in Korean: reply style, the vault import, the workspace and data folders, and working habits. It is here so the author's machines share one file. Read it as an example and write your own; the plugin works without it.
 
 ## Notes and limits
 
 - Plugins cannot ship always-on instructions like `CLAUDE.md`; the hook's stdout is the supported way to add context at session start.
 - The hook reads `work/` under the folder where the session started (`CLAUDE_PROJECT_DIR`). Start the session in the repo, not in a parent folder.
 - Git worktrees do not contain your `work/` folder, since it is untracked.
+- Tested on macOS (bash 3.2). The hook also handles GNU `stat`/`date`, but Linux is untested.
 - Whether a given search tool skips ignored folders depends on the tool, OS and version. The rules simply say: open `work/` by path and never treat "not found" as "does not exist".
 
 ## Background
 
-The conventions came from cleaning up real `work/` folders and from public material on agent-facing docs, including Claude Code's memory and hooks documentation, OpenAI's ExecPlans and harness-engineering posts, GitHub Spec Kit, architecture decision records, and a 2026 study ([arXiv:2610.30571](https://arxiv.org/abs/2610.30571)) showing agents follow stale instruction files unless told to prefer the code and report the mismatch. The draft rules were cross-reviewed by two other models before use. The numbers are the author's defaults, not research results.
+The conventions came from cleaning up real work folders and from public material on agent-facing docs (Claude Code's memory and hooks docs, OpenAI's ExecPlans, decision records, GitHub Spec Kit). One finding shaped the rules most: in a 2026 study of 40 Python projects ([arXiv:2610.30571](https://arxiv.org/abs/2610.30571)), agents followed instruction files that contradicted the existing code about 90% of the time, often while noticing the conflict, until one sentence in the user's instructions gave the code precedence. The numbers in the rules are the author's defaults, not research results.
 
 ## License
 
