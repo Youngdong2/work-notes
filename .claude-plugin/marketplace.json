@@ -1,0 +1,14 @@
+{
+  "name": "work-notes",
+  "owner": {
+    "name": "youngdongkim2"
+  },
+  "plugins": [
+    {
+      "name": "work-notes",
+      "source": "./",
+      "description": "Private work/ folder conventions for Claude Code: session-start context, decision log, tidy rules, optional Obsidian vault scaffold."
+    }
+  ],
+  "description": "Conventions and hooks for a private, git-excluded work/ folder per repo that Claude Code reads and keeps current."
+}

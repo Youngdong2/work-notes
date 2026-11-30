@@ -1,0 +1,9 @@
+{
+  "name": "work-notes",
+  "description": "A private, git-excluded work/ folder per repo that Claude Code actually reads: session-start context, tidy rules, and an optional Obsidian vault scaffold.",
+  "version": "0.1.0",
+  "author": { "name": "youngdongkim2" },
+  "homepage": "https://github.com/youngdongkim2/work-notes",
+  "license": "MIT",
+  "keywords": ["work-notes", "decision-log", "session-start", "obsidian", "workflow"]
+}
