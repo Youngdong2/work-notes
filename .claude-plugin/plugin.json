@@ -1,6 +1,6 @@
 {
   "name": "work-notes",
-  "description": "A private, git-excluded work/ folder per repo that Claude Code actually reads: session-start context, tidy rules, and an optional Obsidian vault scaffold.",
+  "description": "A private, git-excluded work/ folder per repo that Claude Code actually reads: session-start context, tidy rules, explanation docs for agent-made changes, and an optional Obsidian vault scaffold.",
   "author": {
     "name": "Youngdong2"
   },
@@ -11,6 +11,7 @@
     "decision-log",
     "session-start",
     "obsidian",
-    "workflow"
+    "workflow",
+    "explanation"
   ]
 }

@@ -18,6 +18,7 @@ If you work with Claude Code across many sessions, you end up writing design not
 | `SessionStart` hook | In projects set up by the `work` skill, adds a short set of always-on rules plus the notes README to the session context, and warns when the README looks stale (old, older than your recent commits, or overdue for a tidy). Silent everywhere else. |
 | `work` skill | Set up `work/` in a repo, record decisions, update state at the end of a session, tidy the folder. Full rules in [`skills/work/references/rules.md`](skills/work/references/rules.md). |
 | `vault-setup` skill | Optional. Scaffold an Obsidian vault as a cross-device "about me and my current state" layer and connect it from `~/.claude/CLAUDE.md`. |
+| `explain-doc` skill | On request, turn a change, module or concept into a one-page HTML explanation: one line, one diagram, one example traced end to end, reasons (why / rejected alternative / when it breaks), collapsed background, code and an optional quiz. Saved to `work/explain/`. |
 | `setup-machine` skill | Link `~/.claude/CLAUDE.md` to `global/CLAUDE.md` in a clone of your fork, so all your machines share one global file. |
 
 ### The conventions in one screen
@@ -49,10 +50,18 @@ Optional environment variables: `WORKNOTES_STALE_DAYS` (default 14), `WORKNOTES_
 | `/work-notes:work` | You or Claude, in projects that already have work notes (or when you ask to set them up) |
 | `/work-notes:vault-setup` | You only |
 | `/work-notes:setup-machine` | You only |
+| `/work-notes:explain-doc` | You or Claude, when you ask for an explanation doc |
 
 ### Privacy
 
 Your notes never leave your machine through this plugin: `work/` is git-excluded and its own git has no remote. But the README *is* added to every Claude Code session in that repo, so it is sent to the model like anything else in your context. Do not keep secrets in it.
+
+## Understanding what the agent did
+
+Working fast with an agent can leave you with results you could not explain yourself. Two small pieces help, without quizzes in the middle of work:
+
+- **Evidence box** (instructions, not part of the plugin): when the agent made a non-obvious choice, it adds three lines under its short answer: why, the rejected alternative, and when it breaks. Plugins cannot ship always-on instructions, so copy the rule into your own `~/.claude/CLAUDE.md`. The author's version is the "근거 상자" section of [`global/CLAUDE.md`](global/CLAUDE.md). In short: add it only when the agent picked a method you did not specify and can name the alternative it weighed, when it changed an external contract, stored data, permissions or failure behaviour, or when it relied on an unverified assumption; one box per answer; drop lines it cannot fill.
+- **Explanation doc** (`explain-doc` skill): ask for one when you want to really understand something. The structure borrows from Geoffrey Litt's explain-diff skill, Anthropic's Explanatory and Learning output styles, and the community skills into, antivibe and humanlayer's visual-pr.
 
 ## Moving to another computer
 
@@ -62,7 +71,7 @@ Your notes never leave your machine through this plugin: `work/` is git-excluded
 
 ## About `global/CLAUDE.md`
 
-The author's own global instructions, in Korean: reply style, the vault import, the workspace and data folders, and working habits. It is here so the author's machines share one file. Read it as an example and write your own; the plugin works without it.
+The author's own global instructions, in Korean: reply style, the evidence box, the vault import, the workspace and data folders, and working habits. It is here so the author's machines share one file. Read it as an example and write your own; the plugin works without it.
 
 ## Notes and limits
 
