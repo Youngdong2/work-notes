@@ -4,15 +4,30 @@ English · [한국어](README.ko.md)
 
 A Claude Code plugin for keeping private working notes next to your code: one git-excluded `work/` folder per repo that Claude actually reads, keeps current, and keeps small. It also helps you understand what the agent built (explanation docs), and can connect an Obsidian vault as the "about me" layer shared by all your machines.
 
+## Why this exists
+
+The author hands almost all implementation to Claude Code, and learned that working with an agent for long needs three kinds of memory.
+
+**1. What happened in this repo — `work/`**
+The agent forgets when a session ends, so yesterday's decisions get explained again today. Each repo gets private notes that the agent reads first in every session. Keeping notes turned out to be the easy part: the README became a diary, stale plans misled the agent, and raw data grew past a gigabyte. So the rule became "a short, accurate current state" rather than "write everything down".
+
+**2. Who I am and where things stand — the Obsidian vault**
+Much of what matters belongs to no repo: career, health, money, people, what is in progress. That lives in a vault synced across devices, so any agent on any machine can understand the author right away. The vault also keeps the current state accurate rather than large (entry point: `Now.md`); AI organises, but decisions and reflections stay in the author's own words.
+
+**3. Did I understand and decide — the evidence box and explanation docs**
+Once memory worked, another problem showed: the agent wrote the code and the reasons, the author received short conclusions, and a few weeks later could not explain their own decisions. Hence one principle: **hands to the AI; judgment, and the material for judgment, stay with you.** Receive reasons, not just results (evidence box, explanation docs); leave traces of your own thinking (who decided, in `decisions.md`; `by: me` in the vault); keep refilling the knowledge judgment needs (explanation docs, a known-concepts list).
+
+All three live in one repo so that **every machine works the same way**: rules, global instructions and the vault connection come with one install and a `git pull`.
+
 ## The problem
 
-If you work with Claude Code across many sessions, you end up writing design notes, decisions, plans and reviews somewhere. Keeping them in a git-ignored `work/` folder works at first, then:
+What goes wrong with a plain git-ignored `work/` folder:
 
-- **Claude does not read them.** Nothing loads them at session start, and some search paths skip ignored folders, so "I searched and found nothing" happens even though the doc is right there.
-- **The README becomes a diary.** A dated log keeps growing, the "current state" stops being updated, and the state ends up split across three files.
+- **Claude does not read it.** Nothing loads it at session start, and some searches skip ignored folders.
+- **The README becomes a diary.** The log grows; the current state stops being updated.
 - **Stale docs mislead.** Old plans sit next to current ones and get followed.
-- **Raw data piles up.** Recordings, eval traces and cloned repos mixed in with documents (in one real case: 5,700 files, 1.2 GB, mostly not documents).
-- **You stop understanding your own work.** The agent writes most of the code and the decision logs; you get short conclusions and cannot explain the result later.
+- **Raw data piles up.** In one real case: 5,700 files, 1.2 GB, mostly not documents.
+- **You stop understanding your own work.** You get conclusions, not reasons.
 
 ## How it fits together
 
