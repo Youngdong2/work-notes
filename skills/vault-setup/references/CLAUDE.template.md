@@ -22,6 +22,7 @@ Purpose: whichever agent and device opens it, it can understand me right away an
 - Software designs and detailed decisions stay in the repo's work/ folder. The vault records what was done, results, and decisions that changed direction, with reasons
 - Do not change the Daily template's section names or order. Reflections are my words verbatim, never invented
 - No content without a source. Mark uncertain content "needs confirmation"
+- Keep what I wrote apart from what AI organised. Notes say which with `by` (details: frontmatter in `Procedures.md`); everything under `2.Resources/` counts as AI-organised
 
 ## Writing to the vault
 - Read "Writing notes" in `Procedures.md` before creating or editing notes

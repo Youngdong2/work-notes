@@ -23,6 +23,11 @@ Every note opens and closes with `---`. Use only these keys; do not invent new o
 - Dates are `YYYY-MM-DD`. `created` for the day made, `updated` for the day edited. Source goes in `source`
 - Lists are `[a, b]`. Quote values containing `[[links]]`, colons or `#`
 - When editing an existing note, keep its existing keys
+- Every note except Daily, Weekly and `2.Resources/` also gets two keys:
+  - `description`: one line on what the note is, so an agent can pick notes without opening them
+  - `by`: whose knowledge it is. `me` (I wrote or said it) · `ai` (AI read sources and organised them) · `together` (AI organised it while talking with me)
+  - Add them to new notes from the start. Add them to existing notes only when editing them; never back-fill in bulk (that would be guessing)
+  - In `by: me` notes, add only my words verbatim. AI-organised content goes in an `ai` or `together` note that links to it
 
 ### How to write
 - Internal links `[[Note name]]`, tasks `- [ ]`

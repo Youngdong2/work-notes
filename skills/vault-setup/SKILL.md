@@ -38,6 +38,7 @@ Templates are in [references/](references/) as `*.template.md` (renamed so they 
 - Store current state accurately rather than storing a lot. `Now.md` is the entry point.
 - Never write facts without a source; mark uncertain ones "needs confirmation".
 - Reflections and retrospectives are written in the user's own words, never invented.
+- Keep the user's own knowledge apart from AI-organised knowledge (`by: me | ai | together`), and give every note a one-line `description`. The idea follows a 2026-10 interview with an Obsidian user of 10,000+ notes (Josh's newsletter): delegate to AI only what you can review, and know which notes are yours.
 - Ask before deleting or moving notes. Announce new notes in one line.
 - No machine-local paths in notes, so notes read the same on every device.
 - Designs and detailed decisions of software work stay in that repo's work/ folder; the vault keeps what was done, results, and direction-changing decisions.
