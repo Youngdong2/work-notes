@@ -1,6 +1,8 @@
 # work-notes
 
-A Claude Code plugin for keeping private working notes next to your code: one git-excluded `work/` folder per repo that Claude actually reads, keeps current, and keeps small.
+English · [한국어](README.ko.md)
+
+A Claude Code plugin for keeping private working notes next to your code: one git-excluded `work/` folder per repo that Claude actually reads, keeps current, and keeps small. It also helps you understand what the agent built (explanation docs), and can connect an Obsidian vault as the "about me" layer shared by all your machines.
 
 ## The problem
 
@@ -10,6 +12,25 @@ If you work with Claude Code across many sessions, you end up writing design not
 - **The README becomes a diary.** A dated log keeps growing, the "current state" stops being updated, and the state ends up split across three files.
 - **Stale docs mislead.** Old plans sit next to current ones and get followed.
 - **Raw data piles up.** Recordings, eval traces and cloned repos mixed in with documents (in one real case: 5,700 files, 1.2 GB, mostly not documents).
+- **You stop understanding your own work.** The agent writes most of the code and the decision logs; you get short conclusions and cannot explain the result later.
+
+## How it fits together
+
+```
+~/.claude/CLAUDE.md ──@import──▶ Obsidian vault        (optional, vault-setup)
+                                 Now.md · areas · daily
+
+your-repo/
+├── src/ ...              shared with the team
+└── work/                 git-excluded, its own local git (no remote)
+    ├── README.md         ◀── added to every session by the SessionStart hook
+    ├── decisions.md
+    ├── plans/  design/  reviews/
+    ├── explain/          ◀── explanation docs (explain-doc)
+    └── archive/
+
+../_data/<repo>/          raw data: recordings, traces, logs
+```
 
 ## What it does
 
@@ -17,7 +38,7 @@ If you work with Claude Code across many sessions, you end up writing design not
 |---|---|
 | `SessionStart` hook | In projects set up by the `work` skill, adds a short set of always-on rules plus the notes README to the session context, and warns when the README looks stale (old, older than your recent commits, or overdue for a tidy). Silent everywhere else. |
 | `work` skill | Set up `work/` in a repo, record decisions, update state at the end of a session, tidy the folder. Full rules in [`skills/work/references/rules.md`](skills/work/references/rules.md). |
-| `vault-setup` skill | Optional. Scaffold an Obsidian vault as a cross-device "about me and my current state" layer and connect it from `~/.claude/CLAUDE.md`. |
+| `vault-setup` skill | Optional. Scaffold an Obsidian vault as a cross-device "about me and my current state" layer and connect it from `~/.claude/CLAUDE.md`. Notes carry a one-line `description` and a `by` key (`me` / `ai` / `together`) so your own knowledge stays apart from what AI organised. |
 | `explain-doc` skill | On request, turn a change, module or concept into a one-page HTML explanation: one line, one diagram, one example traced end to end, reasons (why / rejected alternative / when it breaks), collapsed background, code and an optional quiz. Saved to `work/explain/`. |
 | `setup-machine` skill | Link `~/.claude/CLAUDE.md` to `global/CLAUDE.md` in a clone of your fork, so all your machines share one global file. |
 
