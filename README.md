@@ -113,7 +113,7 @@ The author's own global instructions, in Korean: reply style, the evidence box, 
 
 - Plugins cannot ship always-on instructions like `CLAUDE.md`; the hook's stdout is the supported way to add context at session start.
 - The hook reads `work/` under the folder where the session started (`CLAUDE_PROJECT_DIR`). Start the session in the repo, not in a parent folder.
-- Git worktrees do not contain your `work/` folder, since it is untracked.
+- Git worktrees do not contain your `work/` folder, since it is untracked. In a worktree the hook falls back to the main checkout's `work/` and gives its absolute path.
 - Tested on macOS (bash 3.2). The hook also handles GNU `stat`/`date`, but Linux is untested.
 - Whether a given search tool skips ignored folders depends on the tool, OS and version. The rules simply say: open `work/` by path and never treat "not found" as "does not exist".
 
