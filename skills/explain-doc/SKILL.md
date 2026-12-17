@@ -1,6 +1,6 @@
 ---
 name: explain-doc
-description: Turn a code change, module, or concept into a one-page HTML explanation the user can actually understand (why, alternatives, where it breaks, one example traced end to end, optional quiz). Use when the user asks for an "explanation doc", says "explain what you just did so I really understand it", or invokes explain-doc. Not for quick questions; a short answer is enough there.
+description: Turn a code change, module, or concept into a one-page HTML explanation the user can actually understand (why, alternatives, where it breaks, one example traced end to end, optional quiz). Use only when the user explicitly asks for a document: "explanation doc", "make it an explanation doc" (Korean: "설명 문서로", "설명 문서 만들어줘"), or invokes explain-doc. A plain "I want to understand this" is answered in chat, a piece at a time, not with this skill. Not for quick questions.
 ---
 
 # Explanation doc
