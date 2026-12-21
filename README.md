@@ -2,7 +2,7 @@
 
 English · [한국어](README.ko.md)
 
-A Claude Code plugin for keeping private working notes next to your code: one git-excluded `work/` folder per repo that Claude actually reads, keeps current, and keeps small. It also helps you understand what the agent built (explanation docs), and can connect an Obsidian vault as the "about me" layer shared by all your machines.
+A Claude Code plugin for keeping private working notes next to your code: one git-excluded `work/` folder per repo that Claude actually reads, keeps current, and keeps small. It can also connect an Obsidian vault as the "about me" layer shared by all your machines.
 
 ## Why this exists
 
@@ -14,8 +14,8 @@ The agent forgets when a session ends, so yesterday's decisions get explained ag
 **2. Who I am and where things stand — the Obsidian vault**
 Much of what matters belongs to no repo: career, health, money, people, what is in progress. That lives in a vault synced across devices, so any agent on any machine can understand the author right away. The vault also keeps the current state accurate rather than large (entry point: `Now.md`); AI organises, but decisions and reflections stay in the author's own words.
 
-**3. Did I understand and decide — the evidence box and explanation docs**
-Once memory worked, another problem showed: the agent wrote the code and the reasons, the author received short conclusions, and a few weeks later could not explain their own decisions. Hence one principle: **hands to the AI; judgment, and the material for judgment, stay with you.** Receive reasons, not just results (evidence box, explanation docs); leave traces of your own thinking (who decided, in `decisions.md`; `by: me` in the vault); keep refilling the knowledge judgment needs (explanation docs, a known-concepts list).
+**3. Did I understand and decide — the evidence box**
+Once memory worked, another problem showed: the agent wrote the code and the reasons, the author received short conclusions, and a few weeks later could not explain their own decisions. Hence one principle: **hands to the AI; judgment, and the material for judgment, stay with you.** Receive reasons, not just results (evidence box); leave traces of your own thinking (who decided, in `decisions.md`; `by: me` in the vault); keep refilling the knowledge judgment needs (a known-concepts list).
 
 All three live in one repo so that **every machine works the same way**: rules, global instructions and the vault connection come with one install and a `git pull`.
 
@@ -91,7 +91,7 @@ Your notes never leave your machine through this plugin: `work/` is git-excluded
 
 ## Understanding what the agent did
 
-Working fast with an agent can leave you with results you could not explain yourself. Two small pieces help, without quizzes in the middle of work:
+Working fast with an agent can leave you with results you could not explain yourself. One small piece helps, without quizzes in the middle of work:
 
 - **Evidence box** (instructions, not part of the plugin): when the agent made a non-obvious choice, it adds three lines under its short answer: why, the rejected alternative, and when it breaks. Plugins cannot ship always-on instructions, so copy the rule into your own `~/.claude/CLAUDE.md`. The author's version is the "근거 상자" section of [`global/CLAUDE.md`](global/CLAUDE.md). In short: add it only when the agent picked a method you did not specify and can name the alternative it weighed, when it changed an external contract, stored data, permissions or failure behaviour, or when it relied on an unverified assumption; one box per answer; drop lines it cannot fill.
 
