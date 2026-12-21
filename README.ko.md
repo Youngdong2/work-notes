@@ -41,7 +41,6 @@ your-repo/
     ├── README.md         ◀── 세션 시작 훅이 매 세션에 넣어 줌
     ├── decisions.md
     ├── plans/  design/  reviews/
-    ├── explain/          ◀── 설명 문서 (explain-doc)
     └── archive/
 
 ../_data/<repo>/          원자료: 녹음, 평가 기록, 로그
@@ -54,7 +53,6 @@ your-repo/
 | `SessionStart` 훅 | `work` 스킬로 세팅한 프로젝트에서만, 짧은 상시 규칙과 작업 기록 README를 세션에 넣습니다. README가 낡아 보이면(오래됐거나, 최근 커밋보다 오래됐거나, 정리할 때가 지났으면) 경고합니다. 다른 곳에서는 아무것도 하지 않습니다. |
 | `work` 스킬 | 레포에 `work/` 만들기, 결정 기록, 세션 끝 상태 갱신, 폴더 정리. 전체 규칙은 [`skills/work/references/rules.md`](skills/work/references/rules.md)(영어). |
 | `vault-setup` 스킬 | 선택. 옵시디언 볼트를 기기 공통 "나와 지금 상태" 층으로 세팅하고 `~/.claude/CLAUDE.md`에 연결합니다. 노트에 한 줄 설명(`description`)과 `by`(`me` / `ai` / `together`)를 둬서 내 지식과 AI가 정리한 지식을 나눕니다. |
-| `explain-doc` 스킬 | 요청하면 변경·모듈·개념을 한 장짜리 HTML 설명 문서로 만듭니다. 한 줄 요약, 그림 하나, 예 하나를 끝까지 따라가기, 근거(왜 / 버린 안 / 안 통하는 경우), 접힌 배경·코드·선택형 퀴즈. `work/explain/`에 저장됩니다. |
 | `setup-machine` 스킬 | `~/.claude/CLAUDE.md`를 내 포크 클론의 `global/CLAUDE.md`에 연결해, 모든 기기가 전역 지시 파일 하나를 함께 씁니다. |
 
 ### 규칙 한눈에
@@ -86,7 +84,6 @@ your-repo/
 | `/work-notes:work` | 나 또는 Claude. 이미 작업 기록이 있는 프로젝트에서(또는 세팅해 달라고 할 때) |
 | `/work-notes:vault-setup` | 나만 |
 | `/work-notes:setup-machine` | 나만 |
-| `/work-notes:explain-doc` | 나 또는 Claude. 설명 문서를 청할 때 |
 
 ### 개인정보
 
@@ -97,7 +94,6 @@ your-repo/
 에이전트와 빠르게 일하다 보면 내가 설명하지 못하는 결과가 남습니다. 일하는 중에 퀴즈를 내지 않고도 도움이 되는 작은 장치가 두 가지 있습니다.
 
 - **근거 상자**(지시문, 플러그인에 포함되지 않음): 에이전트가 뻔하지 않은 선택을 했을 때 짧은 답 아래에 세 줄을 붙입니다. 왜, 버린 안, 안 통하는 경우. 플러그인은 늘 켜진 지시를 넣을 수 없으니 내 `~/.claude/CLAUDE.md`에 규칙을 복사해 쓰세요. 만든 사람의 판은 [`global/CLAUDE.md`](global/CLAUDE.md)의 "근거 상자" 절입니다. 요약하면 이렇습니다. 지시에 없던 방법을 골랐고 견준 다른 안의 이름을 댈 수 있을 때, 외부와의 약속·저장 데이터·권한·실패 시 동작을 바꿨을 때, 확인 못 한 가정에 기댔을 때만 붙입니다. 한 답에 하나만 붙이고, 채울 수 없는 줄은 뺍니다.
-- **설명 문서**(`explain-doc` 스킬): 제대로 이해하고 싶을 때 청하세요. 구조는 Geoffrey Litt의 explain-diff 스킬, Anthropic의 Explanatory·Learning 출력 스타일, 커뮤니티 스킬 into, antivibe, humanlayer의 visual-pr에서 빌렸습니다.
 
 ## 다른 컴퓨터로 옮기기
 
